@@ -1,14 +1,8 @@
-// Қолжетімділікті тексеру және брондау жасау. console.log қолданылмайды.
-
-// "HH:mm" -> минут саны (салыстыруға ыңғайлы)
 function toMinutes(time) {
   const [h, m] = time.split(":").map(Number);
   return h * 60 + m;
 }
 
-// true — қабаттаспайды, false — қабаттасады.
-// Тек бір аудитория мен бір күн тексеріледі.
-// Шеттері сәйкес келсе (11:30 және 11:30) — қабаттасу емес.
 export function isRoomAvailable(bookings, candidate) {
   const start = toMinutes(candidate.startTime);
   const end = toMinutes(candidate.endTime);
@@ -19,7 +13,7 @@ export function isRoomAvailable(bookings, candidate) {
   });
 }
 
-// { success, bookings, error } қайтарады. Бастапқы массив ешқашан өзгермейді.
+
 export function createBooking(rooms, bookings, candidate) {
   const fail = (error) => ({ success: false, bookings, error });
 
